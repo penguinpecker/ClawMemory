@@ -5,7 +5,7 @@
 
 A team choosing a transactional email provider can check [Resend](https://resend.com/pricing), [Postmark](https://postmarkapp.com/pricing) and [Loops](https://loops.so/pricing) in one run. ClawMemory opens each site in Chrome, finds the first paid monthly card and records which label belongs to its price. The next check reads fresh prices without sending the same task back to the model. If verification fails, only the affected site needs another inference.
 
-Built for [Cortensor Hackathon #5](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5) with the [OpenMinion Python SDK](https://github.com/openminion/openminion). Inspired by [Rote](https://github.com/gorajing/rote)'s verified replay loop and [Observee](https://devpost.com/software/observee-nip2y8)'s execution tracing.
+ClawMemory uses the [OpenMinion Python SDK](https://github.com/openminion/openminion) to identify plan labels with a local model. Chrome reads current prices on every visit.
 
 ![Three verified plan labels, source links and a zero-call replay](assets/replay.png)
 
@@ -44,7 +44,7 @@ OPENMINION_HOME="$PWD/.runtime" .venv/bin/openminion config init --provider open
 .venv/bin/python server.py
 ```
 
-Open [ClawMemory](http://127.0.0.1:4186/). On subsequent launches only the model and server commands are needed. The OpenAI-compatible adapter points to localhost with a dummy credential. No hosted key or Cortensor Portal account is required.
+Open [ClawMemory](http://127.0.0.1:4186/). On subsequent launches only the model and server commands are needed. The OpenAI-compatible adapter points to localhost with a dummy credential. No hosted API key is required.
 
 1. Select all three providers and click **Research prices**. Inspect the highlighted plan labels.
 2. Click again. Verify zero model calls, fresh timestamps and active source links.
@@ -88,6 +88,6 @@ Browser tests check learning, replay, selective repair, CSV export and expected 
 
 ## Scope and privacy
 
-This is a local single-user demo. Keep the server bound to loopback. It supports three English-language pricing pages and a three-column USD CSV workflow. New sites, renamed plans, consent walls and different currencies may require parser or allowlist updates. A validated label cannot guarantee equivalent plan terms. No general-purpose web navigation, purchasing or account access is included.
+ClawMemory runs locally for one user. Keep the server bound to loopback. It supports three English-language pricing pages and a three-column USD CSV workflow. New sites, renamed plans, consent walls and different currencies may require parser or allowlist updates. A validated label cannot guarantee equivalent plan terms. No general-purpose web navigation, purchasing or account access is included.
 
-The app stores the last 12 web reports and 20 CSV reports in local JSON. Reset controls clear the corresponding app store. SDK logs and session state under `.runtime` are separate. Avoid sensitive data. The published example data consists of public pricing snippets and fictional CSV rows. The model, Chrome and reference repositories are external dependencies and are not bundled.
+The app stores the last 12 web reports and 20 CSV reports in local JSON. Reset controls clear the corresponding app store. SDK logs and session state under `.runtime` are separate. Avoid sensitive data. The published example data consists of public pricing snippets and fictional CSV rows. Install Chrome separately. The model downloads on first launch.

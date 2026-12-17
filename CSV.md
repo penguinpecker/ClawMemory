@@ -1,5 +1,5 @@
 # ClawMemory
-Learn one price-sheet layout, compare new vendors offline, then adapt to a changed export. Built for [Cortensor #5](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5). Inspired by [Rote](https://github.com/gorajing/rote)'s verified replay and Observee's run tracing. Original implementation with fictional sample data.
+Learn a price-sheet layout, compare new vendors offline, and adapt when the export changes. Try the fictional sample data or paste your own quotes.
 
 ## Run locally
 Use Python 3.11, llama.cpp with llama-server, and Chrome for testing. From this folder in terminal one run
