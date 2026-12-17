@@ -22,35 +22,6 @@ One Chrome session on December 17, 2026. Times include browser startup, navigati
 
 The captured run found Postmark Basic at $15, Resend Pro at $20 and Loops Growth at $49 per month. These are observed entry prices. Included volume, contacts and features differ. Use the source links to check current terms.
 
-## Run locally
-
-Tested on macOS Apple Silicon with Python 3.11, Google Chrome and llama.cpp. Install Chrome and a recent llama.cpp build providing llama-server. On macOS with Homebrew, run `brew install llama.cpp python@3.11`. The first model launch downloads about 2.3 GB.
-
-In terminal one, start the local model and wait for it to listen on port 18193.
-
-```sh
-llama-server -hf Qwen/Qwen3-4B-GGUF:Q4_K_M --port 18193 -c 8192 -np 1 --alias local --reasoning off --temp 0 --seed 42
-```
-
-In terminal two, set up a project-local SDK configuration.
-
-```sh
-git clone https://github.com/penguinpecker/ClawMemory.git
-cd ClawMemory
-python3.11 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-OPENMINION_HOME="$PWD/.runtime" .venv/bin/openminion config init --provider openai
-.venv/bin/python agent.py
-.venv/bin/python server.py
-```
-
-Open [ClawMemory](http://127.0.0.1:4186/). On subsequent launches only the model and server commands are needed. The OpenAI-compatible adapter points to localhost with a dummy credential. No hosted API key is required.
-
-1. Select all three providers and click **Research prices**. Inspect the highlighted plan labels.
-2. Click again. Verify zero model calls, fresh timestamps and active source links.
-3. Enable **Simulate Resend layout change**. The test inserts a Featured badge in the local browser DOM. No remote page is modified.
-4. Run again with simulation enabled. Export the CSV to inspect timestamps, source URLs and the simulation flag.
-5. Open the [CSV lab](http://127.0.0.1:4186/csv) to compare your own monthly and annual quotes.
 
 ## Building Blocks Tested
 
@@ -62,29 +33,6 @@ Open [ClawMemory](http://127.0.0.1:4186/). On subsequent launches only the model
 
 A single typed agent turn produced three logical model calls on this setup. Exposing separate per-stage token totals in the high-level result would make it easier to identify avoidable overhead. The [CSV notes](CSV.md#what-we-learned) document a smaller model returning an unexpected freshness refusal on a column mapping task, including the prompt context and observed run ID. We moved to Qwen3 4B and validate model output before saving.
 
-## Tests and reproduction
-
-With dependencies installed, run offline regression tests without network or a running model.
-
-```sh
-.venv/bin/python -m unittest test_research
-.venv/bin/python verify.py
-```
-
-For end-to-end tests, start the model and replace the normal server command with the following in a clean working directory. Use fresh store names for repeated tests.
-
-```sh
-WEB_STORE=web-test.json CLAW_STORE=memory.test.json .venv/bin/python server.py
-```
-
-In another terminal in the repo, run both Chrome suites. These regenerate tracked examples, so use a disposable checkout.
-
-```sh
-.venv/bin/python browser_test.py
-.venv/bin/python test.py
-```
-
-Browser tests check learning, replay, selective repair, CSV export and expected plan names. Offline tests change a price, reject an unknown label and verify that a failed run leaves prior memory untouched. The CSV suite checks reordered columns after restart, invalid amounts and swapped mappings.
 
 ## Scope and privacy
 
