@@ -9,3 +9,6 @@ web-*.json
 inspect_sites.py
 extra.py
 *.zip
+cloud/node_modules/
+cloud/.wrangler/
+cloud/public/

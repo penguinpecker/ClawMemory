@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "name": "clawmemory",
+  "type": "module",
+  "dependencies": {
+    "@cloudflare/puppeteer": "^2.0.1",
+    "papaparse": "^5.7.2"
+  }
+}

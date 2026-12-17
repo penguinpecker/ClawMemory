@@ -1,0 +1,14 @@
+name = "clawmemory"
+compatibility_date = "2026-08-04"
+main = "worker.js"
+workers_dev = true
+browser = { binding = "BROWSER" }
+[ai]
+binding = "AI"
+[assets]
+directory = "./public"
+binding = "ASSETS"
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "412875"
+simple = { limit = 15, period = 60 }

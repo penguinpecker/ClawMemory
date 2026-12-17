@@ -1,9 +1,9 @@
 # ClawMemory
-Learn a price-sheet layout, compare new vendors offline, and adapt when the export changes. Try the fictional sample data or paste your own quotes.
+[Open the CSV lab](https://clawmemory.penguinpecker1.workers.dev/csv) to learn a price-sheet layout, compare new vendors, and adapt when the export changes. Try the fictional sample data or paste your own quotes.
 
 
 ## Building Blocks Tested
-OpenMinion 0.1.27 Agent.run receives headers only, tools disabled, isolated session per inference, typed Pydantic output, execution ID and usage stats. ClawMemory owns the mapping store, field checks, integer-cent math and export. A new header set triggers another inference. Reordered columns reuse the mapping. Validation checks exact coverage, period labels and numeric inputs. It cannot verify the truth of supplied prices or detect swapped values under unchanged labels. A new layout after the first is called Repair even if it is a different supplier. This is a scoped workflow, not arbitrary browser automation.
+The hosted version matches explicit monthly and annual column names in the browser. In the Python version, OpenMinion 0.1.27 Agent.run receives headers only, tools disabled, isolated session per inference, typed Pydantic output, execution ID and usage stats. ClawMemory owns the mapping store, field checks, integer-cent math and export. A new header set triggers another inference. Reordered columns reuse the mapping. Validation checks exact coverage, period labels and numeric inputs. It cannot verify the truth of supplied prices or detect swapped values under unchanged labels. A new layout after the first is called Repair even if it is a different supplier. This is a scoped workflow, not arbitrary browser automation.
 
 
 ## What We Learned

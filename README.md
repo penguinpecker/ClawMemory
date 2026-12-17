@@ -1,15 +1,15 @@
 <p align="center"><img src="assets/logo.svg" width="88" alt="ClawMemory logo"></p>
 <h1 align="center">ClawMemory</h1>
 <p align="center"><strong>Remember how to find a price. Read the price again every time.</strong></p>
-<p align="center"><a href="assets/live.json">Inspect the run evidence</a> · <a href="CSV.md">Try the CSV lab</a></p>
+<p align="center"><a href="https://clawmemory.penguinpecker1.workers.dev">Open ClawMemory</a> · <a href="assets/live.json">Inspect the run evidence</a> · <a href="CSV.md">Try the CSV lab</a></p>
 
 A team choosing a transactional email provider can check [Resend](https://resend.com/pricing), [Postmark](https://postmarkapp.com/pricing) and [Loops](https://loops.so/pricing) in one run. ClawMemory opens each site in Chrome, finds the first paid monthly card and records which label belongs to its price. The next check reads fresh prices without sending the same task back to the model. If verification fails, only the affected site needs another inference.
 
-ClawMemory uses the [OpenMinion Python SDK](https://github.com/openminion/openminion) to identify plan labels with a local model. Chrome reads current prices on every visit.
+The [hosted app](https://clawmemory.penguinpecker1.workers.dev) uses Cloudflare Browser Run and Workers AI. The Python implementation uses the [OpenMinion Python SDK](https://github.com/openminion/openminion) to identify plan labels with a local model. Chrome reads current prices on every visit.
 
 ![Three verified plan labels, source links and a zero-call replay](assets/replay.png)
 
-## Recorded experiment
+## Recorded experiment with OpenMinion
 
 One Chrome session on December 17, 2026. Times include browser startup, navigation, verification and any inference. SDK counts are logical requests and reported input plus output tokens. Results vary with network, hardware and page content.
 
@@ -36,6 +36,6 @@ A single typed agent turn produced three logical model calls on this setup. Expo
 
 ## Scope and privacy
 
-ClawMemory runs locally for one user. Keep the server bound to loopback. It supports three English-language pricing pages and a three-column USD CSV workflow. New sites, renamed plans, consent walls and different currencies may require parser or allowlist updates. A validated label cannot guarantee equivalent plan terms. No general-purpose web navigation, purchasing or account access is included.
+ClawMemory supports three English-language pricing pages and a three-column USD CSV workflow. New sites, renamed plans, consent walls and different currencies may require parser or allowlist updates. A validated label cannot guarantee equivalent plan terms. No general-purpose web navigation, purchasing or account access is included.
 
-The app stores the last 12 web reports and 20 CSV reports in local JSON. Reset controls clear the corresponding app store. SDK logs and session state under `.runtime` are separate. Avoid sensitive data. The published example data consists of public pricing snippets and fictional CSV rows. Install Chrome separately. The model downloads on first launch.
+The hosted app keeps up to 12 web reports and 20 CSV reports in browser storage. CSV parsing and column matching happen entirely in the browser. Clearing memory deletes the corresponding browser history for the app. The Python version stores reports in JSON files and separate SDK logs under `.runtime`.
