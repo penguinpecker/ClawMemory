@@ -28,9 +28,8 @@ With a clean app store and server running, use a third terminal. The browser tes
 ```sh
 .venv/bin/python test.py
 .venv/bin/python verify.py
-.venv/bin/python demo.py
 ```
-The last step needs FFmpeg and assembles a captioned walkthrough from Chrome captures with edited pacing. The recorded evidence contains SDK calls, input plus output token counts and Python processing time before disk persistence, excluding HTTP and rendering. Replay timings are single observations. Report amounts in JSON are cents.
+The recorded evidence contains SDK calls, input plus output token counts and Python processing time before disk persistence, excluding HTTP and rendering. Replay timings are single observations. Report amounts in JSON are cents.
 
 ## What We Learned
 On macOS with Qwen2.5 Coder 1.5B Q4_K_M and SDK 0.1.27, an untyped Agent with tools disabled asked to match Vendor, Annual USD and Monthly USD to company, monthly and annual sometimes returned a freshness refusal about exact-date finance evidence. Expected a mapping. One observed run was 5c78e02329064812852d4ae210648872. This is model-dependent and the root cause is unconfirmed. A documented extraction-only mode and a distinct diagnostic for freshness refusals would make this easier to investigate. Switching to Qwen3 4B with typed output passed the included scenarios. The SDK call stats also showed three logical model requests per successful new layout, making reuse valuable.

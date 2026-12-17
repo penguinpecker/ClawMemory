@@ -1,14 +1,12 @@
 from playwright.sync_api import sync_playwright
-import csv, json, subprocess
+import csv, json
 from pathlib import Path
 
 url = "http://127.0.0.1:4186"
 with sync_playwright() as w:
     b = w.chromium.launch(channel="chrome")
     size = {"width": 1440, "height": 1060}
-    ctx = b.new_context(
-        viewport=size, record_video_dir="frames", record_video_size=size
-    )
+    ctx = b.new_context(viewport=size)
     p = ctx.new_page()
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
@@ -78,12 +76,6 @@ with sync_playwright() as w:
     )
     assert not errors
     caption("Export the report with source links, timestamps and a simulation flag.", 4)
-    video = p.video
     ctx.close()
-    video.save_as("frames/browser.webm")
     b.close()
     Path("assets/live.json").write_text(json.dumps(db, indent=2))
-subprocess.run(
-    "ffmpeg -y -loglevel error -i frames/browser.webm -pix_fmt yuv420p -c:v libx264 -movflags +faststart assets/demo.mp4".split(),
-    check=True,
-)

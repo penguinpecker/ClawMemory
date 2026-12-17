@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/logo.svg" width="88" alt="ClawMemory logo"></p>
 <h1 align="center">ClawMemory</h1>
 <p align="center"><strong>Remember how to find a price. Read the price again every time.</strong></p>
-<p align="center"><a href="https://raw.githubusercontent.com/penguinpecker/ClawMemory/main/assets/demo.mp4">Watch the 99-second demo</a> · <a href="assets/live.json">Inspect the run evidence</a> · <a href="CSV.md">Try the CSV lab</a></p>
+<p align="center"><a href="assets/live.json">Inspect the run evidence</a> · <a href="CSV.md">Try the CSV lab</a></p>
 
 A team choosing a transactional email provider can check [Resend](https://resend.com/pricing), [Postmark](https://postmarkapp.com/pricing) and [Loops](https://loops.so/pricing) in one run. ClawMemory opens each site in Chrome, finds the first paid monthly card and records which label belongs to its price. The next check reads fresh prices without sending the same task back to the model. If verification fails, only the affected site needs another inference.
 
@@ -77,14 +77,11 @@ For end-to-end tests, start the model and replace the normal server command with
 WEB_STORE=web-test.json CLAW_STORE=memory.test.json .venv/bin/python server.py
 ```
 
-In another terminal in the repo, install FFmpeg for recording and run both Chrome suites. These regenerate tracked examples and videos, so use a disposable checkout.
+In another terminal in the repo, run both Chrome suites. These regenerate tracked examples, so use a disposable checkout.
 
 ```sh
-brew install ffmpeg
-PLAYWRIGHT_SKIP_BROWSER_GC=1 .venv/bin/playwright install ffmpeg
 .venv/bin/python browser_test.py
 .venv/bin/python test.py
-.venv/bin/python demo.py
 ```
 
 Browser tests check learning, replay, selective repair, CSV export and expected plan names. Offline tests change a price, reject an unknown label and verify that a failed run leaves prior memory untouched. The CSV suite checks reordered columns after restart, invalid amounts and swapped mappings.
