@@ -1,0 +1,51 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>ClawMemory · Live research</title><link rel=icon href=/logo.svg>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1200px;padding:0 32px 30px;background:#f6f6f0;color:#12392f;font:15px system-ui}header,section,nav,.flex{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{height:78px;border-bottom:1px solid #d4ddd6}header strong{font-size:22px;letter-spacing:-1px;margin-right:auto}a{color:inherit}button,input,label{cursor:pointer}button{font:inherit;background:#e5ebe5;border:0;border-radius:10px;padding:11px 15px;color:inherit}button:disabled{opacity:.6;cursor:wait}h1{font:normal clamp(36px,5vw,62px)/1 Georgia;letter-spacing:-2px;margin:32px 0 12px}p{color:#486759;margin:0 0 22px;line-height:1.55}nav{background:white;padding:15px 20px;border:1px solid #dee3dc;border-radius:16px}label{display:flex;align-items:center;gap:6px}input{accent-color:#156348;width:17px;height:17px}#start{margin-left:auto;background:#174b3e;color:white;padding:14px 24px;font-weight:600}section{align-items:stretch;margin:18px 0}article,aside{padding:22px;border-radius:18px;flex:1;background:white;border:1px solid #dde4dc;min-width:0;overflow:auto}article:first-child{flex:1.6}aside{color:#fff;background:#113e33}h2{margin:0 0 16px;font-size:19px;letter-spacing:-.5px}small,th{font:12px monospace;color:#557265}aside small{color:#c4dbca}.flex{justify-content:space-between;gap:8px}aside strong{display:block;font:34px Georgia;color:#d3f7ab;margin:4px 0 12px}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:10px 4px;border-bottom:1px solid #e1e8df}td:last-child,th:last-child{text-align:right}tr:last-child td{border:0}#trace{font:14px/1.8 monospace;white-space:pre-line;border-top:1px solid #497467;padding-top:12px}#message{color:#245443;margin:15px 0 0;min-height:22px}#evidence{display:flex;gap:12px;flex-wrap:wrap}#evidence div{flex:1;min-width:195px;background:#f2f6ef;padding:14px;border-radius:10px;line-height:1.7}mark{background:#d3f7ab;color:#113e33;padding:2px 5px}#rows tr:first-child{font-weight:650}#history{font-variant-numeric:tabular-nums}footer{margin-top:16px}body.busy #message:before{content:'◉ ';color:#ed612d} @media(max-width:800px){body{padding:0 12px}header{height:auto;padding:12px 0}section{display:block}aside,article{margin-bottom:12px;padding:14px}table{font-size:13px}#start{width:100%}header strong{font-size:18px}}
+</style>
+<header><img src=/logo.svg width=42 alt=""><strong>ClawMemory</strong><a href=/csv>CSV lab</a><button id=clear>Clear web memory</button></header>
+<h1>Check prices. Remember how.</h1>
+<p>Compare the first paid monthly plan on each email provider’s pricing page. Every run visits the sites again. Plan limits differ.</p>
+<nav><label><input type=checkbox checked value=Resend>Resend</label><label><input type=checkbox checked value=Postmark>Postmark</label><label><input type=checkbox checked value=Loops>Loops</label><label><input type=checkbox id=drift>Simulate Resend layout change</label><button id=start>Research prices　→</button></nav>
+<div id=message aria-live=polite></div>
+<section><article><div class=flex><h2>Monthly prices · USD</h2><button id=export>Export CSV ↓</button></div><table><thead><tr><th>Source ↗</th><th>Plan</th><th>Mode</th><th>Monthly</th></tr></thead><tbody id=rows></tbody></table><p id=empty>Choose providers and run research to collect live quotes.</p></article>
+<aside><h2>OpenMinion · Qwen3 4B</h2><div class=flex><div><small>Model calls</small><strong id=calls>—</strong></div><div><small>Tokens</small><strong id=tokens>—</strong></div><div><small>Run time</small><strong id=time>—</strong></div></div><div id=trace></div></aside></section>
+<article><h2>What the browser saw</h2><div id=evidence></div></article>
+<section><article><h2>Run history</h2><table><thead><tr><th>Local time</th><th>Steps</th><th>Calls</th><th>Tokens</th><th>Time</th></tr></thead><tbody id=history></tbody></table></article></section>
+<footer><small>Chrome · OpenMinion 0.1.27 · Local inference · Last 12 reports kept on this computer</small></footer>
+<script>
+const $=s=>document.getElementById(s),sum=(r,k)=>r.rows.reduce((a,x)=>a+x[k],0)
+let db
+function row(id,values){const r=$(id).insertRow();for(const v of values){const c=r.insertCell();c.append(v)}}
+function show(d){
+ db=d
+ for(const id of ['rows','history','evidence'])$(id).replaceChildren()
+ let r=d.runs[0]
+ $('empty').hidden=!!r;$('export').disabled=!r
+ $('calls').textContent=r?sum(r,'calls'):'—';$('tokens').textContent=r?sum(r,'tokens'):'—';$('time').textContent=r?r.seconds+'s':'—'
+ $('message').textContent=r?(r.simulated?'Simulated layout change · ':'Live pages · ')+new Date(r.at).toLocaleString()+' · '+Object.keys(d.skills).length+' providers learned':'Ready to learn · No saved browser skills'
+ $('trace').textContent=r?r.rows.map(x=>x.mode+'  /  '+x.name+'  ·  '+x.calls+' calls').join('\n'):'01  Read live pricing cards\n02  Verify the selected label\n03  Save the locator for replay'
+ if(!r)$('evidence').textContent='The matching plan label and its position above each price will appear here.'
+ for(let x of r?.rows||[]){
+ const a=document.createElement('a');a.href=x.source;a.textContent=x.name;a.target='_blank';a.rel='noopener'
+ row('rows',[a,x.plan,x.mode,'$'+(x.cents/100).toFixed(2)])
+ const box=document.createElement('div');const b=document.createElement('b');b.textContent=x.name+' · '+x.offset+(x.offset===1?' line above':' lines above');box.append(b,document.createElement('br'))
+ x.labels.forEach((s,i)=>{let e=document.createElement(i===x.labels.length-x.offset?'mark':'span');e.textContent=s;box.append(e,' → ')})
+ box.append('$'+x.cents/100);$('evidence').append(box)}
+ for(let x of d.runs)row('history',[new Date(x.at).toLocaleTimeString(),x.rows.map(y=>y.mode).join(' · ')+(x.simulated?' (simulation)':''),String(sum(x,'calls')),String(sum(x,'tokens')),x.seconds+'s'])
+}
+async function run(clear=false){
+ let names=[...document.querySelectorAll('input:checked:not(#drift)')].map(x=>x.value)
+ if(!clear&&(!names.length||($('drift').checked&&!names.includes('Resend'))))return $('message').textContent='Select a provider. Simulation requires Resend.'
+ document.body.classList.add('busy');document.querySelectorAll('input,button').forEach(x=>x.disabled=true)
+ let t=Date.now(),tick=()=>$('message').textContent='Reading '+names.join(', ')+' in Chrome · Checking saved locators and verifying plan labels · '+Math.floor((Date.now()-t)/1000)+'s'
+ tick();let timer=setInterval(tick,500)
+ try{let d=await(await fetch(clear?'/web-reset':'/web',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({names,drift:$('drift').checked})})).json()
+ if(d.error)throw Error(d.error);show(d)
+ }catch(e){$('message').textContent=e.message+' Previous results unchanged.'}
+ finally{clearInterval(timer);document.body.classList.remove('busy');document.querySelectorAll('input,button').forEach(x=>x.disabled=false);$('export').disabled=!db?.runs.length}
+}
+$('start').onclick=()=>run()
+$('clear').onclick=()=>{if(confirm('Forget all web skills and reports?'))run(true)}
+$('export').onclick=()=>{let r=db.runs[0],a=document.createElement('a');a.download='email-prices.csv';a.href=URL.createObjectURL(new Blob(['Vendor,Plan,Monthly USD,Source,UTC,Simulated layout\n'+r.rows.map(x=>[x.name,x.plan,x.cents/100,x.source,r.at,r.simulated].join(',')).join('\n')]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+fetch('/web-state').then(r=>r.json()).then(show)
+</script></html>

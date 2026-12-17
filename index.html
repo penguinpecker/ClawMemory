@@ -1,0 +1,47 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ClawMemory · Pricing lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#162f28;font:15px system-ui}main,header{max-width:1130px;margin:auto;padding:0 24px}header,.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}header{height:78px;border-bottom:1px solid #d7ddd5}b{font-size:21px;letter-spacing:-1px}i{display:inline-block;width:26px;height:9px;background:#f77043;box-shadow:0 7px #f7ae78,0 -7px #163c32;transform:skew(-27deg);margin:0 12px 3px 4px}small,label,th{font:12px monospace;color:#567168}h1{font:normal clamp(35px,5vw,62px)/1 Georgia;letter-spacing:-2.7px;margin:36px 0 12px}p{color:#577066;margin:8px 0 24px;line-height:1.5}section{display:grid;grid-template-columns: 42fr 58fr;gap:18px}article{background:white;border:1px solid #d9dfd5;border-radius:19px;padding:24px;min-width:0;overflow:auto}h2{font-size:19px;margin:0;letter-spacing:-.6px}button{font:inherit;cursor:pointer;border:0;border-radius:9px;color:inherit;padding:10px;background:#eff2ed}button:hover,.active{background:#d7e9dc}button:disabled{opacity:.55;cursor:wait}nav{display:flex;gap:5px;margin:20px 0 15px}nav button{flex:1;font-size:13px}textarea{width:100%;border:1px solid #dde2da;border-radius:10px;background:#fafbf8;color:#244a3d;resize:vertical;font:14px/1.8 monospace;padding:14px;height:145px}#go{width:100%;background:#164b3d;color:white;margin-top:14px;padding:14px}#go:hover{background:#236750}#error{color:#ab3924;margin-top:8px}.dark{background:#113e33;color:white;position:relative}.dark small{color:#bbd6c9}.stats{display:flex;gap:10%;margin:25px 0}.stats strong{display:block;font:36px Georgia;color:#d3f7ab}#map{border-top:1px solid #426557;padding-top:17px;font:14px/2 monospace;white-space:pre-wrap}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}td,th{padding:13px 6px;border-bottom:1px solid #e6ece6;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border:none}#report tr:first-child{color:#147854;font-weight:650}.lower{margin-top:18px;grid-template-columns:58fr 42fr;margin-bottom:24px}#badge{color:#d3f7ab}#reset{font-size:13px}footer{padding-bottom:25px} @media(max-width:800px){section,.lower{grid-template-columns:1fr}article{padding:16px}header small{display:none}main,header{padding:0 12px}td,th{font-size:12px}.stats{gap:6%}}
+</style>
+<header><b><a href="/" style="color:inherit;text-decoration:none"><i></i>ClawMemory ↗</a></b><small>OPENMINION 0.1.27　 /　 LOCAL QWEN3 4B</small><button id=reset>Reset memory</button></header>
+<main><h1>Teach once. Compare again.</h1><p>Find the lowest annual price and see what you save over monthly billing. Only column names go to the local model.</p>
+<section><article><div class=bar><h2>Pricing data</h2><small>CSV · USD</small></div>
+<nav><button>1 · Teach</button><button>2 · New data</button><button>3 · Drift</button></nav>
+<textarea aria-label="Pricing CSV" spellcheck=false></textarea><small>Editable examples with fictional vendors</small>
+<button id=go>Run comparison　 →</button><div role=alert id=error></div></article>
+<article class=dark><div class=bar><h2 id=status>Waiting for input</h2><span id=badge></span></div>
+<div class=stats><div><small>Model calls</small><strong id=calls>—</strong></div><div><small>Tokens</small><strong id=tokens>—</strong></div><div><small>Elapsed</small><strong id=elapsed>—</strong></div></div>
+<div id=map></div></article></section>
+<section class=lower><article><div class=bar><h2>Annual comparison</h2><button id=save>Export CSV ↓</button></div><table><thead><tr><th>Vendor</th><th>Monthly</th><th>Annual</th><th>Savings / yr</th></tr></thead><tbody id=report></tbody></table></article>
+<article><h2>Run history</h2><table><thead><tr><th>Mode</th><th>Calls</th><th>Tokens</th><th>Time</th></tr></thead><tbody id=history></tbody></table></article></section><footer><small>Local storage · Last 20 reports · Savings = 12 × monthly − annual</small></footer></main>
+<script>
+const $=id=>document.getElementById(id), input=document.querySelector('textarea'), tabs=[...document.querySelectorAll('nav button')]
+const samples=['Product,Per month,Per year\nFern,25,240\nCove,18,180\nAlto,20,192','Product,Per month,Per year\nSlate,40,390\nBloom,24,228\nArc,19,210','Service,Yearly plan,Monthly plan\nSlate,360,40\nBloom,220,24\nArc,216,19']
+tabs.forEach((b,i)=>b.onclick=()=>{input.value=samples[i]; tabs.forEach(x=>x.classList.toggle('active',x===b))})
+tabs[0].click()
+let latest
+function row(id,vals){let tr=$(id).insertRow();vals.forEach(v=>tr.insertCell().textContent=v)}
+const duration=v=>v>=1000?(v/1000).toFixed(2)+'s':v+'ms'
+function show(db){
+ latest=db.runs[0];let r=latest
+ $('status').textContent=r?r.mode+' · Verified':'No skill saved'
+ $('badge').textContent=Object.keys(db.skills).length+' layouts'
+ $('calls').textContent=r?.calls??'—';$('tokens').textContent=r?.tokens??'—';$('elapsed').textContent=r?duration(r.ms):'—'
+ $('map').textContent=r?Object.entries(r.mapping).map(([k,v])=>v.padEnd(18)+' → '+k).join('\n')+'\n\n✓ '+r.report.length+' rows checked · '+(r.id?'SDK '+r.id.slice(0,10):'Model skipped'):'01  Learn a column mapping with OpenMinion\n02  Replay on new rows without inference\n03  Repair the mapping after a layout change'
+ $('report').replaceChildren();$('history').replaceChildren();$('save').disabled=!r
+ for(let x of r?.report||[])row('report',[x.name,...[x.month,x.year,x.savings].map(n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'}))])
+ for(let x of db.runs)row('history',[x.mode,x.calls,x.tokens,duration(x.ms)])
+}
+async function run(path){
+ $('error').textContent=''
+ document.querySelectorAll('button,textarea').forEach(x=>x.disabled=true)
+ $('go').textContent='Checking layout and verifying rows…'
+ try{let d=await (await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input.value)})).json()
+ if(d.error)throw Error(d.error);show(d)
+ }catch(e){$('error').textContent=e.message+' Previous results unchanged.'}
+ finally{document.querySelectorAll('button,textarea').forEach(x=>x.disabled=false);$('save').disabled=!latest;$('go').textContent='Run comparison　 →'}
+}
+$('go').onclick=()=>run('/run')
+$('reset').onclick=()=>{if(confirm('Clear saved layouts and reports?')){tabs[0].click();run('/reset')}}
+$('save').onclick=()=>{let a=document.createElement('a');a.download='comparison.csv';a.href=URL.createObjectURL(new Blob(['Vendor,Monthly,Annual,Savings\n'+latest.report.map(x=>['"'+x.name.replaceAll('"','""')+'"',x.month/100,x.year/100,x.savings/100].join(',')).join('\n')]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+fetch('/state').then(r=>r.json()).then(show)
+</script></html>

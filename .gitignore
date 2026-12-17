@@ -1,0 +1,11 @@
+.venv/
+.runtime/
+references/
+*.log
+memory.*
+__pycache__/
+frames/
+web-*.json
+inspect_sites.py
+extra.py
+*.zip

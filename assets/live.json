@@ -1,0 +1,236 @@
+{
+  "skills": {
+    "Resend": [
+      2,
+      3
+    ],
+    "Postmark": [
+      1
+    ],
+    "Loops": [
+      1
+    ]
+  },
+  "runs": [
+    {
+      "at": "2026-12-17T08:32:17.731266+00:00",
+      "simulated": true,
+      "seconds": 10.57,
+      "rows": [
+        {
+          "name": "Postmark",
+          "source": "https://postmarkapp.com/pricing",
+          "plan": "Basic",
+          "cents": 1500,
+          "mode": "Replay",
+          "offset": 1,
+          "labels": [
+            "Side projects with low volume",
+            "Start Free Trial",
+            "Basic"
+          ],
+          "id": null,
+          "calls": 0,
+          "tokens": 0
+        },
+        {
+          "name": "Resend",
+          "source": "https://resend.com/pricing",
+          "plan": "Pro",
+          "cents": 2000,
+          "mode": "Replay",
+          "offset": 3,
+          "labels": [
+            "Pro",
+            "Recommended",
+            "Featured"
+          ],
+          "id": null,
+          "calls": 0,
+          "tokens": 0
+        },
+        {
+          "name": "Loops",
+          "source": "https://loops.so/pricing",
+          "plan": "Growth",
+          "cents": 4900,
+          "mode": "Replay",
+          "offset": 1,
+          "labels": [
+            "Powered by Loops footer",
+            "Start for free",
+            "Growth"
+          ],
+          "id": null,
+          "calls": 0,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T08:31:58.714835+00:00",
+      "simulated": true,
+      "seconds": 11.89,
+      "rows": [
+        {
+          "name": "Postmark",
+          "source": "https://postmarkapp.com/pricing",
+          "plan": "Basic",
+          "cents": 1500,
+          "mode": "Replay",
+          "offset": 1,
+          "labels": [
+            "Side projects with low volume",
+            "Start Free Trial",
+            "Basic"
+          ],
+          "id": null,
+          "calls": 0,
+          "tokens": 0
+        },
+        {
+          "name": "Resend",
+          "source": "https://resend.com/pricing",
+          "plan": "Pro",
+          "cents": 2000,
+          "mode": "Repair",
+          "offset": 3,
+          "labels": [
+            "Pro",
+            "Recommended",
+            "Featured"
+          ],
+          "id": "eee8faa30d7e4366a811c90e29fc15bd",
+          "calls": 3,
+          "tokens": 4830
+        },
+        {
+          "name": "Loops",
+          "source": "https://loops.so/pricing",
+          "plan": "Growth",
+          "cents": 4900,
+          "mode": "Replay",
+          "offset": 1,
+          "labels": [
+            "Powered by Loops footer",
+            "Start for free",
+            "Growth"
+          ],
+          "id": null,
+          "calls": 0,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T08:31:38.718156+00:00",
+      "simulated": false,
+      "seconds": 7.87,
+      "rows": [
+        {
+          "name": "Postmark",
+          "source": "https://postmarkapp.com/pricing",
+          "plan": "Basic",
+          "cents": 1500,
+          "mode": "Replay",
+          "offset": 1,
+          "labels": [
+            "Side projects with low volume",
+            "Start Free Trial",
+            "Basic"
+          ],
+          "id": null,
+          "calls": 0,
+          "tokens": 0
+        },
+        {
+          "name": "Resend",
+          "source": "https://resend.com/pricing",
+          "plan": "Pro",
+          "cents": 2000,
+          "mode": "Replay",
+          "offset": 2,
+          "labels": [
+            "Get started",
+            "Pro",
+            "Recommended"
+          ],
+          "id": null,
+          "calls": 0,
+          "tokens": 0
+        },
+        {
+          "name": "Loops",
+          "source": "https://loops.so/pricing",
+          "plan": "Growth",
+          "cents": 4900,
+          "mode": "Replay",
+          "offset": 1,
+          "labels": [
+            "Powered by Loops footer",
+            "Start for free",
+            "Growth"
+          ],
+          "id": null,
+          "calls": 0,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T08:31:22.808153+00:00",
+      "simulated": false,
+      "seconds": 23.16,
+      "rows": [
+        {
+          "name": "Postmark",
+          "source": "https://postmarkapp.com/pricing",
+          "plan": "Basic",
+          "cents": 1500,
+          "mode": "Learn",
+          "offset": 1,
+          "labels": [
+            "Side projects with low volume",
+            "Start Free Trial",
+            "Basic"
+          ],
+          "id": "fe4be2f17ff94284b350c87ec3891fa5",
+          "calls": 3,
+          "tokens": 4859
+        },
+        {
+          "name": "Resend",
+          "source": "https://resend.com/pricing",
+          "plan": "Pro",
+          "cents": 2000,
+          "mode": "Learn",
+          "offset": 2,
+          "labels": [
+            "Get started",
+            "Pro",
+            "Recommended"
+          ],
+          "id": "27ab0f4426f84c22a3b75c17ae417d83",
+          "calls": 3,
+          "tokens": 4864
+        },
+        {
+          "name": "Loops",
+          "source": "https://loops.so/pricing",
+          "plan": "Growth",
+          "cents": 4900,
+          "mode": "Learn",
+          "offset": 1,
+          "labels": [
+            "Powered by Loops footer",
+            "Start for free",
+            "Growth"
+          ],
+          "id": "4a9d3acc123440f2a585d06c4ad2074b",
+          "calls": 3,
+          "tokens": 4872
+        }
+      ]
+    }
+  ]
+}

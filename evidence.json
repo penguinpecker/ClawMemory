@@ -1,0 +1,130 @@
+[
+  {
+    "mode": "Learn",
+    "ms": 11548.53,
+    "calls": 3,
+    "tokens": 4947,
+    "id": "9c48553b388d462da1ea264d3d6d9064",
+    "mapping": {
+      "company": "Product",
+      "monthly": "Per month",
+      "annual": "Per year"
+    },
+    "report": [
+      {
+        "name": "Cove",
+        "month": 1800,
+        "year": 18000,
+        "savings": 3600
+      },
+      {
+        "name": "Alto",
+        "month": 2000,
+        "year": 19200,
+        "savings": 4800
+      },
+      {
+        "name": "Fern",
+        "month": 2500,
+        "year": 24000,
+        "savings": 6000
+      }
+    ]
+  },
+  {
+    "mode": "Replay",
+    "ms": 0.32,
+    "calls": 0,
+    "tokens": 0,
+    "id": null,
+    "mapping": {
+      "company": "Product",
+      "monthly": "Per month",
+      "annual": "Per year"
+    },
+    "report": [
+      {
+        "name": "Arc",
+        "month": 1900,
+        "year": 21000,
+        "savings": 1800
+      },
+      {
+        "name": "Bloom",
+        "month": 2400,
+        "year": 22800,
+        "savings": 6000
+      },
+      {
+        "name": "Slate",
+        "month": 4000,
+        "year": 39000,
+        "savings": 9000
+      }
+    ]
+  },
+  {
+    "mode": "Repair",
+    "ms": 11627.66,
+    "calls": 3,
+    "tokens": 4949,
+    "id": "dbb12422089946de8da19300d8c938d2",
+    "mapping": {
+      "company": "Service",
+      "monthly": "Monthly plan",
+      "annual": "Yearly plan"
+    },
+    "report": [
+      {
+        "name": "Arc",
+        "month": 1900,
+        "year": 21600,
+        "savings": 1200
+      },
+      {
+        "name": "Bloom",
+        "month": 2400,
+        "year": 22000,
+        "savings": 6800
+      },
+      {
+        "name": "Slate",
+        "month": 4000,
+        "year": 36000,
+        "savings": 12000
+      }
+    ]
+  },
+  {
+    "mode": "Replay",
+    "ms": 1.33,
+    "calls": 0,
+    "tokens": 0,
+    "id": null,
+    "mapping": {
+      "company": "Service",
+      "monthly": "Monthly plan",
+      "annual": "Yearly plan"
+    },
+    "report": [
+      {
+        "name": "Arc",
+        "month": 1900,
+        "year": 21600,
+        "savings": 1200
+      },
+      {
+        "name": "Bloom",
+        "month": 2400,
+        "year": 22000,
+        "savings": 6800
+      },
+      {
+        "name": "Slate",
+        "month": 4000,
+        "year": 36000,
+        "savings": 12000
+      }
+    ]
+  }
+]
